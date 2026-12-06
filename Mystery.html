@@ -215,22 +215,31 @@
 </head>
 <body>
 
-  <!-- 1. POPUP BOX -->
+    <!-- 1. POPUP BOX (WITH TELEGRAM CODE UNLOCK) -->
   <div class="popup-overlay" id="telegramPopup">
     <div class="popup-box">
-      <img src="https://iili.io/oxn76JV.png" alt="Market Load Mystery Logo" class="popup-logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2111/2111646.png'">
+      <img src="https://iili.io/oxn76JV.png" alt="Market Load Mystery Logo" class="popup-logo">
       <h2>Join Telegram Channel<br><span style="color:#00e676;">Market Load Mystery™</span></h2>
-      <p>Market Ka No-1 Laod Channel.</p>
+      <p style="margin-bottom: 14px;">Load Unlock karne ka <b>Secret Code</b> hamare Telegram Channel par Pinned hai.</p>
       
-      <!-- LINK JAGAH 1 -->
-      <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="join-btn" onclick="unlockLoad()">
-        JOIN MARKET LOAD MYSTERY
+      <!-- Step 1: Join Button -->
+      <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="join-btn" style="margin-bottom: 14px;">
+        1. JOIN TELEGRAM FOR CODE
       </a>
+
+      <!-- Step 2: Code Input -->
+      <input type="text" id="secretCodeInput" placeholder="Enter Channel Code (e.g. 4545)" style="width:100%; padding:12px; border-radius:8px; border:1px solid #00e676; background:#000; color:#fff; text-align:center; font-size:15px; margin-bottom:10px;">
       
-      <div class="unlock-note">Load Dekhne Ke Lie Button Par Click Kare</div>
+      <button onclick="verifyCode()" class="join-btn" style="background: linear-gradient(45deg, #00c853, #00e676); color:#000;">
+        2. UNLOCK TEAM LOAD 🔓
+      </button>
+
+      <div id="codeError" style="color:#ff5252; font-size:12px; margin-top:8px; display:none;">
+        ❌ Galat Code! Pehle Telegram Channel join karke sahi code dekhein.
+      </div>
     </div>
   </div>
-
+  
   <!-- 2. MAIN PAGE HEADER -->
   <div class="header">
     <img src="https://iili.io/oxn76JV.png" alt="Logo" class="logo-circle" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2111/2111646.png'">
