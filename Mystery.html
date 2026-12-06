@@ -375,6 +375,24 @@
       </script>
   
   
+  <!-- FULL SCREEN ZOOM OVERLAY -->
+  <div id="zoomModal" onclick="closeZoom()" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:99999; justify-content:center; align-items:center; flex-direction:column; padding:15px;">
+    <img id="zoomedImg" src="" style="max-width:100%; max-height:85vh; border-radius:10px; border:1.5px solid #00e676; box-shadow:0 0 25px rgba(0,230,118,0.4);">
+    <div style="margin-top:12px; color:#ffffff; background:#222; padding:6px 16px; border-radius:20px; font-size:12px; border:1px solid #444;">
+      ✕ Tap anywhere to close
+    </div>
+  </div>
 
+  <script>
+    function zoomChart(imgSrc) {
+      document.getElementById('zoomedImg').src = imgSrc;
+      document.getElementById('zoomModal').style.display = 'flex';
+    }
+
+    function closeZoom() {
+      document.getElementById('zoomModal').style.display = 'none';
+    }
+  </script>
+  
 </body>
 </html>
