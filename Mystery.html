@@ -300,14 +300,23 @@
     </div>
   </div>
 
-  <script>
-    function unlockLoad() {
-      setTimeout(function() {
+    <script>
+    // Page khulte hi check karein ki user pehle click kar chuka hai ya nahi
+    window.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('mlm_joined') === 'true') {
         document.getElementById('telegramPopup').style.display = 'none';
         document.getElementById('loadContent').classList.remove('blurred');
-      }, 1500);
+      }
+    });
+
+    // Jaise hi button par click ho, turant unlock aur save kar dein
+    function unlockLoad() {
+      localStorage.setItem('mlm_joined', 'true');
+      document.getElementById('telegramPopup').style.display = 'none';
+      document.getElementById('loadContent').classList.remove('blurred');
     }
-  </script>
+    </script>
+  
 
 </body>
 </html>
