@@ -309,22 +309,20 @@
     </div>
   </div>
 
-    <script>
-    // Page khulte hi check karein ki user pehle click kar chuka hai ya nahi
-    window.addEventListener('DOMContentLoaded', function() {
-      if (localStorage.getItem('mlm_joined') === 'true') {
+      <script>
+    const CHANNEL_CODE = "4545"; // Yahan apna code set karein jo Telegram par pin hoga
+
+    function verifyCode() {
+      const entered = document.getElementById('secretCodeInput').value.trim();
+      if (entered === CHANNEL_CODE) {
         document.getElementById('telegramPopup').style.display = 'none';
         document.getElementById('loadContent').classList.remove('blurred');
+      } else {
+        document.getElementById('codeError').style.display = 'block';
       }
-    });
-
-    // Jaise hi button par click ho, turant unlock aur save kar dein
-    function unlockLoad() {
-      localStorage.setItem('mlm_joined', 'true');
-      document.getElementById('telegramPopup').style.display = 'none';
-      document.getElementById('loadContent').classList.remove('blurred');
     }
-    </script>
+      </script>
+  
   
 
 </body>
