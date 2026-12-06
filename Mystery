@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Load Mystery - Live Team Load</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      padding: 25px 15px 18px;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .logo-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid #00e676;
+      object-fit: cover;
+      margin: 0 auto 12px;
+      display: block;
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.35);
+    }
+
+    .header h1 {
+      font-size: 22px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #aaaaaa;
+      margin-top: 5px;
+    }
+
+    .header-tg-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 18px;
+      background: linear-gradient(45deg, #0088cc, #00b0ff);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 3px 12px rgba(0, 136, 204, 0.35);
+    }
+
+    /* Main Load Photos Container (Initially Blurred) */
+    .load-container {
+      max-width: 500px;
+      margin: 20px auto;
+      padding: 0 15px 40px;
+      transition: filter 0.5s ease;
+    }
+
+    .blurred {
+      filter: blur(18px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .load-card {
+      background-color: #111111;
+      border: 1px solid #262626;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+      .load-card h3 {
+      font-size: 15px;
+      color: #00e676;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .load-card img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Popup Overlay */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .popup-box {
+      background: #121212;
+      border: 2px solid #00e676;
+      border-radius: 16px;
+      padding: 30px 22px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 35px rgba(0, 230, 118, 0.3);
+      animation: popIn 0.3s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup-logo {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      border: 2px solid #00e676;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      display: block;
+    }
+
+    .popup-box h2 {
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .popup-box p {
+      font-size: 14px;
+      color: #cccccc;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .join-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(45deg, #0088cc, #00b0ff);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 136, 204, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .join-btn:active {
+      transform: scale(0.97);
+    }
+ .unlock-note {
+      font-size: 11px;
+      color: #888888;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. POPUP BOX -->
+  <div class="popup-overlay" id="telegramPopup">
+    <div class="popup-box">
+      <img src="logo.jpg" alt="Market Load Mystery Logo" class="popup-logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2111/2111646.png'">
+      <h2>Join Telegram Channel<br><span style="color:#00e676;">Market Load Mystery</span></h2>
+      <p>Today's Exact Team Load aur Match Report dekhne ke liye pehle hamara Telegram Channel join karein.</p>
+      
+      <!-- LINK JAGAH 1: Yahan apna Telegram link dalein -->
+      <a href="https://t.me/+YOUR_TELEGRAM_INVITE_LINK" target="_blank" class="join-btn" onclick="unlockLoad()">
+        JOIN MARKET LOAD MYSTERY
+      </a>
+      
+      <div class="unlock-note">Button par click karte hi neeche Load Photo unlock ho jayega</div>
+    </div>
+  </div>
+
+  <!-- 2. MAIN PAGE HEADER -->
+  <div class="header">
+    <img src="logo.jpg" alt="Logo" class="logo-circle" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2111/2111646.png'">
+    <h1>Market Load Mystery</h1>
+    <p>Official Exchange Load & Market Volume Analysis</p>
+
+    <!-- LINK JAGAH 2: Yahan bhi apna Telegram link dalein -->
+    <a href="https://t.me/+YOUR_TELEGRAM_INVITE_LINK" target="_blank" class="header-tg-btn">
+      📲 Join Telegram Channel
+    </a>
+  </div>
+
+  <!-- 3. BLURRED LOAD PHOTOS SECTION -->
+  <div class="load-container blurred" id="loadContent">
+    
+    <!-- PHOTO 1 -->
+    <div class="load-card">
+      <h3>📊 Today Match Load - Chart 1</h3>
+      <img src="load1.jpg" alt="Team Load Photo 1">
+    </div>
+
+    <!-- PHOTO 2 -->
+    <div class="load-card">
+      <h3>📈 Exchange Volume & Odds - Chart 2</h3>
+      <img src="load2.jpg" alt="Team Load Photo 2">
+    </div>
+
+  </div>
+
+  <script>
+    function unlockLoad() {
+      setTimeout(function() {
+        document.getElementById('telegramPopup').style.display = 'none';
+        document.getElementById('loadContent').classList.remove('blurred');
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
