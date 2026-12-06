@@ -211,6 +211,46 @@
       color: #888888;
       margin-top: 12px;
     }
+        @keyframes redBlink {
+      0%, 100% {
+        color: #ff3b3b;
+        text-shadow: 0 0 10px rgba(255, 59, 59, 0.9), 0 0 20px rgba(255, 59, 59, 0.6);
+        transform: scale(1.03);
+      }
+      50% {
+        color: #7a1414;
+        text-shadow: none;
+        transform: scale(0.98);
+      }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 8px #ff3b3b, 0 0 14px #ff3b3b;
+        transform: scale(1.15);
+      }
+      50% {
+        opacity: 0.25;
+        box-shadow: none;
+        transform: scale(0.85);
+      }
+    }
+
+    .blink-red {
+      display: inline-block;
+      animation: redBlink 1s infinite ease-in-out;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #ff3b3b;
+      border-radius: 50%;
+      display: inline-block;
+      animation: dotPulse 1s infinite ease-in-out;
+    }
+    
   </style>
 </head>
 <body>
