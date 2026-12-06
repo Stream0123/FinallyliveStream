@@ -65,9 +65,9 @@
 
     /* Main Load Photos Container (Initially Blurred) */
     .load-container {
-      max-width: 500px;
+      max-width: 600px;
       margin: 20px auto;
-      padding: 0 15px 40px;
+      padding: 0 12px 40px;
       transition: filter 0.5s ease;
     }
 
@@ -77,6 +77,38 @@
       user-select: none;
     }
 
+    /* Left & Right Photos Side by Side */
+    .photos-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .photos-row .load-card {
+      flex: 1;
+      margin-bottom: 0;
+      padding: 8px;
+      min-width: 0;
+    }
+
+    .photos-row .load-card h3 {
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .vs-text {
+      color: #f5a623;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 5px 6px;
+      background: #1a1a1a;
+      border: 1px solid #f5a623;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
     .load-card {
       background-color: #111111;
       border: 1px solid #262626;
@@ -84,7 +116,8 @@
       padding: 12px;
       margin-bottom: 20px;
     }
-      .load-card h3 {
+
+    .load-card h3 {
       font-size: 15px;
       color: #00e676;
       margin-bottom: 10px;
@@ -172,7 +205,8 @@
     .join-btn:active {
       transform: scale(0.97);
     }
- .unlock-note {
+
+    .unlock-note {
       font-size: 11px;
       color: #888888;
       margin-top: 12px;
@@ -188,7 +222,7 @@
       <h2>Join Telegram Channel<br><span style="color:#00e676;">Market Load Mystery™</span></h2>
       <p>Market Ka No-1 Laod Channel.</p>
       
-      <!-- LINK JAGAH 1: Yahan apna Telegram link dalein -->
+      <!-- LINK JAGAH 1 -->
       <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="join-btn" onclick="unlockLoad()">
         JOIN MARKET LOAD MYSTERY
       </a>
@@ -203,7 +237,7 @@
     <h1>Market Load Mystery™</h1>
     <p>Official Exchange Load & Market Volume Analysis</p>
 
-    <!-- LINK JAGAH 2: Yahan bhi apna Telegram link dalein -->
+    <!-- LINK JAGAH 2 -->
     <a href="https://t.me/+JtPOdpTbn3NlN2M1" target="_blank" class="header-tg-btn">
       📲 For Free Load Join Telegram Channel
     </a>
@@ -212,19 +246,25 @@
   <!-- 3. BLURRED LOAD PHOTOS SECTION -->
   <div class="load-container blurred" id="loadContent">
     
-    <!-- PHOTO 1 -->
-    <div class="load-card">
-      <h3>📊 Today Match Load - Chart 1</h3>
-      <img src="load1.jpg" alt="Team Load Photo 1">
-    </div>
-    <!-- PHOTO 2 -->
-    <div class="load-card">
-      <h3>📈 Today Match Load - Chart 2</h3>
-      <img src="load2.jpg" alt="Team Load Photo 2">
+    <!-- LEFT & RIGHT PHOTOS ROW -->
+    <div class="photos-row">
+      <!-- PHOTO 1 (LEFT) -->
+      <div class="load-card">
+        <h3>📊 Chart 1</h3>
+        <img src="load1.jpg" alt="Team Load Photo 1">
+      </div>
+
+      <div class="vs-text">VS</div>
+
+      <!-- PHOTO 2 (RIGHT) -->
+      <div class="load-card">
+        <h3>📈 Chart 2</h3>
+        <img src="load2.jpg" alt="Team Load Photo 2">
+      </div>
     </div>
 
-          <!-- MATCH REPORT & ENTRY CALL SECTION -->
-    <div class="load-card" style="border: 1px solid #f5a623; text-align: left; line-height: 1.7;">
+    <!-- MATCH REPORT & ENTRY CALL SECTION (MIDDLE BOTTOM) -->
+    <div class="load-card" style="border: 1px solid #f5a623; text-align: center; line-height: 1.7;">
       <h3 style="border-bottom: 1px solid #262626; padding-bottom: 8px; margin-bottom: 12px;">
         ❗️❗️ MARKET LOAD REPORT ❗️❗️
       </h3>
@@ -257,6 +297,8 @@
           @MarketLoadMystery 😎⚡️
         </a>
       </div>
+    </div>
+
   </div>
 
   <script>
